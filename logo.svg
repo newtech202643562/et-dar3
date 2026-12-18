@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="درع">
+  <title>درع</title>
+  <path d="M32 4 56 13.4v19.1C56 47 45.9 57.6 32 61 18.1 57.6 8 47 8 32.5V13.4Z" fill="none" stroke="#0d6e5a" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M32 15.5 45.5 20.6v11.6c0 8.4-5.4 14.4-13.5 17.2-8.1-2.8-13.5-8.8-13.5-17.2V20.6Z" fill="#0d6e5a"/>
+  <path d="M25.5 33.2l4.6 4.6 9.2-9.2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

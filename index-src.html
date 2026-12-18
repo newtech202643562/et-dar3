@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>درع — أدوات حماية رقمية</title>
+<meta name="description" content="درع: فاحص تصيّد بالقواعد، فحص شامل للدومين والبريد والـIP والروابط والصور والملفات، مؤشر نظافة رقمية، ولوحة تدريب. كل التحليل داخل متصفحك بلا سيرفر.">
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="درع">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="app-manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="mark-mono.svg" type="image/svg+xml">
+<link rel="preload" href="tajawal-ar-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="tajawal-ar-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="shell">
+  <aside class="side" aria-label="التنقل">
+    <div class="brand">
+      <img class="brand-mark" src="logo.svg" alt="درع" width="34" height="34">
+      <span class="brand-txt"><b>درع</b><i>DAR3</i></span>
+    </div>
+
+    <nav class="nav" id="nav">
+      <details class="grp" open>
+        <summary>فحص</summary>
+        <a href="#scan" data-view="scan">فحص شامل</a>
+        <a href="#bulk" data-view="bulk">فحص بالجملة</a>
+        <a href="#site" data-view="site">فحص المواقع</a>
+        <a href="#spoof" data-view="spoof">قابلية الانتحال</a>
+        <a href="#url" data-view="url">محلل الروابط</a>
+      </details>
+      <details class="grp">
+        <summary>التصيّد</summary>
+        <a href="#phish" data-view="phish">فاحص التصيّد</a>
+        <a href="#task" data-view="task" data-wizard="training">حملة تدريبية</a>
+      </details>
+      <details class="grp">
+        <summary>الملفات والصور</summary>
+        <a href="#files" data-view="files">تحليل الملفات</a>
+        <a href="#media" data-view="media">كشف التزييف</a>
+        <a href="#qr" data-view="qr">رمز QR</a>
+      </details>
+      <details class="grp">
+        <summary>الأشخاص والبيانات</summary>
+        <a href="#pass" data-view="pass">كلمات المرور</a>
+        <a href="#hygiene" data-view="hygiene">النظافة الرقمية</a>
+        <a href="#verify" data-view="verify">أدوات التحقق</a>
+      </details>
+      <details class="grp">
+        <summary>التدريب</summary>
+        <a href="#report" data-view="report">تقرير المتدرب</a>
+        <a href="#coach" data-view="coach">لوحة المدرب</a>
+        <a href="#aware" data-view="aware">رسائل التوعية</a>
+      </details>
+      <details class="grp">
+        <summary>المراقبة والتقارير</summary>
+        <a href="#watch" data-view="watch">المراقبة</a>
+        <a href="#iocs" data-view="iocs">مؤشرات الاختراق</a>
+        <a href="#case" data-view="case">ملف القضية</a>
+        <a href="#about" data-view="about">كيف تعمل الأداة</a>
+      </details>
+    </nav>
+
+    <div class="side-foot">
+      <button class="btn ghost sm wide" id="theme-btn" type="button" aria-pressed="false">الوضع الليلي</button>
+      <p class="tiny">بلا سيرفر · بلا حساب</p>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-in">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="القائمة" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <a class="top-brand" href="#home">
+          <img src="logo.svg" alt="درع" width="26" height="26" class="tb-logo">
+          <span class="tb-txt"><b>درع</b><i>DAR3</i></span>
+        </a>
+        <div class="row gap">
+          <button class="btn ghost sm" id="install-btn" type="button" hidden>ثبّت التطبيق</button>
+          <button class="btn ghost sm" id="theme-btn-m" type="button">الوضع الليلي</button>
+        </div>
+      </div>
+      <div class="tabs" id="tabs" aria-label="الأقسام"></div>
+    </header>
+
+    <main id="main" class="main-in" tabindex="-1">
+
+
+      <!-- ============================================================ HOME -->
+      <section class="view" id="view-home" data-view="home" hidden>
+        <div class="view-head">
+          <h1>ماذا تريد أن تفحص الآن؟</h1>
+          <p class="lead">اختر مهمة، وامشِ خطوة بخطوة. كل نتيجة تُحفظ في ملف القضية مع الوقت والبصمة، وتقدر ترجع تكمل من حيث توقفت.</p>
+        </div>
+        <div id="home-resume"></div>
+        <div class="tasks" id="home-tasks"></div>
+
+        <div class="card mt">
+          <h2>حاسبة تكلفة الأمان الناقص</h2>
+          <p class="hint">تقدير تقريبي لخسارة سنة واحدة لو وقع حادث أمني. الأرقام افتراضية وقابلة للتعديل؛ الفكرة أن تعرف ترتيب الحجم قبل أن تقرر الميزانية.</p>
+          <div class="grid2 mt-s">
+            <div><label class="lbl" for="c-emp">عدد الموظفين</label><input class="inp" id="c-emp" type="number" min="1" value="20"></div>
+            <div><label class="lbl" for="c-rate">متوسط أجر الساعة (ج.م)</label><input class="inp" id="c-rate" type="number" min="1" value="80"></div>
+            <div><label class="lbl" for="c-hours">ساعات تعطل لكل حادث</label><input class="inp" id="c-hours" type="number" min="1" value="6"></div>
+            <div><label class="lbl" for="c-prob">احتمال حادث في السنة (%)</label><input class="inp" id="c-prob" type="number" min="1" max="100" value="35"></div>
+            <div><label class="lbl" for="c-resp">تكلفة استجابة واستشارة (ج.م)</label><input class="inp" id="c-resp" type="number" min="0" value="5000"></div>
+          </div>
+          <div class="row gap wrap mt"><button class="btn primary" id="c-go" type="button">احسب</button></div>
+          <div id="c-out" class="mt"></div>
+        </div>
+
+        <div class="grid2 mt">
+          <div class="card"><h2>ملف القضية</h2><p class="hint">سجل كل الفحوصات مع بصمة SHA-256 وتصدير PDF.</p><div id="home-case-mini" class="mt-s"></div><a class="btn ghost sm mt" href="#case">افتح ملف القضية</a></div>
+          <div class="card"><h2>اختصارات</h2>
+            <div class="row gap wrap">
+              <a class="btn ghost sm" href="#hygiene">مؤشر النظافة</a>
+              <a class="btn ghost sm" href="#bulk">فحص بالجملة</a>
+              <a class="btn ghost sm" href="#iocs">مؤشرات اختراق</a>
+              <a class="btn ghost sm" href="#watch">المراقبة</a>
+              <a class="btn ghost sm" href="#report">تقرير المتدرب</a>
+              <a class="btn ghost sm" href="#about">كيف تعمل الأداة</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ TASK -->
+      <section class="view" id="view-task" data-view="task" hidden>
+        <div id="task-root"></div>
+      </section>
+
+      <!-- ============================================================ SCAN -->
+      <section class="view" id="view-scan" data-view="scan" hidden>
+        <div class="view-head">
+          <h1>فحص شامل</h1>
+          <p class="lead">خانة واحدة: دومين، بريد، عنوان IP، لينك، ترويسات إيميل، أو صورة. الأداة تتعرف على النوع وتشغّل الوحدات المناسبة وتجمع النتيجة في تقرير واحد.</p>
+        </div>
+
+        <div class="card">
+          <label class="lbl" for="scan-input">ما الذي تريد فحصه؟</label>
+          <textarea id="scan-input" class="ta" rows="4" placeholder="مثال: example.com · user@example.com · 8.8.8.8 · https://bit.ly/xxxx · أو الصق ترويسات إيميل كاملة"></textarea>
+          <div class="row gap wrap mt">
+            <button class="btn primary lg" id="scan-go" type="button">افحص الكل</button>
+            <label class="btn ghost lg file-btn" for="scan-file">فحص صورة
+              <input type="file" id="scan-file" accept="image/*" hidden>
+            </label>
+            <button class="btn ghost lg" id="scan-clear" type="button">مسح</button>
+          </div>
+          <p class="hint mt-s">ما تكتبه يبقى في متصفحك. الفحص يذهب من متصفحك مباشرة إلى مصادر عامة (RDAP، Cloudflare DNS، crt.sh، ipwho.is، Wayback). لا يوجد سيرفر لنا في المنتصف.</p>
+        </div>
+
+        <div id="scan-result" class="stack" aria-live="polite"></div>
+
+        <div class="card mt">
+          <h2>مقارنة نطاقين</h2>
+          <p class="hint">جدول فروق جنب بعض: التسجيل، السجلات، البريد، الشهادات، الأرشيف.</p>
+          <div class="grid2 mt-s">
+            <div><label class="lbl" for="cmp-a">النطاق الأول</label><input class="inp ltr" id="cmp-a" dir="ltr" placeholder="example.com" autocomplete="off"></div>
+            <div><label class="lbl" for="cmp-b">النطاق الثاني</label><input class="inp ltr" id="cmp-b" dir="ltr" placeholder="example.org" autocomplete="off"></div>
+          </div>
+          <div class="row gap wrap mt"><button class="btn primary" id="cmp-go" type="button">قارن</button></div>
+          <div id="cmp-result" class="mt" aria-live="polite"></div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================ SITE -->
+      <section class="view" id="view-site" data-view="site" hidden>
+        <div class="view-head">
+          <h1>فحص المواقع المبنية بالذكاء الاصطناعي</h1>
+          <p class="lead">فحص قراءة عامة للموقع: مفاتيح مكشوفة في الواجهة، مسارات حساسة متروكة، خرائط مصدر، إعداد Firebase وSupabase، وتعليقات تكشف معلومات. النتيجة تقرير إصلاح مرتب بالأولوية.</p>
+        </div>
+
+        <div class="card">
+          <label class="lbl" for="site-input">الدومين أو اللينك</label>
+          <input class="inp ltr" id="site-input" dir="ltr" placeholder="example.com" autocomplete="off" spellcheck="false">
+          <label class="chk mt"><input type="checkbox" id="site-consent"> أؤكد أنني أملك هذا الموقع أو لدي تصريح بفحصه</label>
+          <div class="row gap wrap mt">
+            <button class="btn primary lg" id="site-go" type="button">افحص الموقع</button>
+            <button class="btn ghost lg" id="site-clear" type="button">مسح</button>
+          </div>
+          <div class="disclaimer mt"><b>حدود أخلاقية:</b> الفحص قراءة عامة فقط، بلا محاولة دخول أو تجاوز حماية أو كتابة بيانات. لا تفحص موقعًا لا تملكه. ولأن المتصفح يمنع قراءة المواقع الأخرى مباشرة، يمر الطلب عبر وسيط CORS عام (allorigins) يرى اسم الموقع فقط.</div>
+        </div>
+
+        <div id="site-result" class="stack mt" aria-live="polite"></div>
+      </section>
+
+      <!-- ============================================================ BULK -->
+      <section class="view" id="view-bulk" data-view="bulk" hidden>
+        <div class="view-head">
+          <h1>فحص بالجملة</h1>
+          <p class="lead">الصق قائمة دومينات أو IPs أو روابط، سطر لكل عنصر. تقرير جدولي واحد مع تصدير CSV أو JSON.</p>
+        </div>
+        <div class="card">
+          <label class="lbl" for="bulk-input">القائمة</label>
+          <textarea id="bulk-input" class="ta mono" rows="7" placeholder="example.com&#10;8.8.8.8&#10;https://example.org/login"></textarea>
+          <div class="row gap wrap mt">
+            <button class="btn primary lg" id="bulk-go" type="button">افحص القائمة</button>
+            <button class="btn ghost lg" id="bulk-clear" type="button">مسح</button>
+          </div>
+          <p class="hint mt-s">حتى 25 عنصرًا في المرة. كل عنصر يُفحص بنفس قواعد الفحص الشامل (نسخة مختصرة).</p>
+        </div>
+        <div id="bulk-result" class="stack mt" aria-live="polite"></div>
+      </section>
+
+      <!-- =========================================================== PHISH -->
+      <section class="view" id="view-phish" data-view="phish" hidden>
+        <div class="view-head">
+          <h1>فاحص التصيّد</h1>
+          <p class="lead">الصق نص رسالة أو لينك. التحليل فوري بالقواعد المكتوبة أسفل النتيجة، بلا إرسال أي شيء لأي جهة.</p>
+        </div>
+
+        <div class="card">
+          <label class="lbl" for="phish-input">نص الرسالة أو اللينك</label>
+          <textarea id="phish-input" class="ta" rows="7" placeholder="الصق هنا: نص الرسالة، موضوعها، المرسل، وأي روابط موجودة."></textarea>
+          <div class="row gap wrap mt">
+            <button class="btn primary lg" id="phish-go" type="button">حلّل</button>
+            <button class="btn ghost lg" id="phish-sample" type="button">نموذج للتجربة</button>
+            <button class="btn ghost lg" id="phish-clear" type="button">مسح</button>
+          </div>
+          <p class="hint mt-s">تحليل فوري بالقواعد. النتيجة تقديرية وتعتمد على ما لصقته فقط.</p>
+
+          <details class="det mt" id="ai-box">
+            <summary>تحليل لغوي إضافي (اختياري · مفتاح OpenAI)</summary>
+            <div class="det-in">
+              <p class="hint">هذا الخيار منفصل تمامًا عن محرك القواعد. لو أضفت مفتاحك، يُرسل نص الرسالة إلى OpenAI لتقييم لغوي إضافي. المفتاح يُخزَّن في متصفحك فقط ولا يمر على أي سيرفر لنا. اتركه فارغًا لو لا تريده.</p>
+              <label class="lbl" for="ai-key">مفتاح OpenAI</label>
+              <div class="row gap wrap">
+                <input class="inp ltr" id="ai-key" type="password" autocomplete="off" placeholder="sk-..." dir="ltr">
+                <button class="btn ghost" id="ai-save" type="button">حفظ في المتصفح</button>
+                <button class="btn ghost" id="ai-del" type="button">حذف المفتاح</button>
+              </div>
+              <p class="hint mt-s" id="ai-state">لا يوجد مفتاح محفوظ.</p>
+              <label class="chk mt"><input type="checkbox" id="ai-use"> استخدم التحليل اللغوي عند الضغط على «حلّل»</label>
+            </div>
+          </details>
+        </div>
+
+        <div id="phish-result" class="stack" aria-live="polite"></div>
+      </section>
+
+      <!-- ============================================================= URL -->
+      <section class="view" id="view-url" data-view="url" hidden>
+        <div class="view-head">
+          <h1>محلل الروابط</h1>
+          <p class="lead">يفصل النطاق عن المسار، يحاول فك الاختصار، ويقيس التشابه مع نطاقات مشهورة، والشرطات والأرقام والنطاقات الفرعية، وHTTPS، وكلمات المسار الحساسة.</p>
+        </div>
+        <div class="card">
+          <label class="lbl" for="url-input">اللينك</label>
+          <input class="inp ltr" id="url-input" type="text" dir="ltr" placeholder="https://example.com/login?next=..." autocomplete="off" spellcheck="false">
+          <div class="row gap wrap mt">
+            <button class="btn primary lg" id="url-go" type="button">افحص اللينك</button>
+            <button class="btn ghost lg" id="url-clear" type="button">مسح</button>
+          </div>
+        </div>
+        <div id="url-result" class="stack" aria-live="polite"></div>
+      </section>
+
+
+      <!-- =========================================================== SPOOF -->
+      <section class="view" id="view-spoof" data-view="spoof" hidden>
+        <div class="view-head">
+          <h1>فاحص قابلية الانتحال</h1>
+          <p class="lead">هل يستطيع أي شخص إرسال بريد يظهر كأنه من نطاقك؟ الأداة تقرأ سياسات DNS العامة (SPF وDKIM وDMARC) وتقول ما سيحدث عمليًا للرسالة المنتحلة، وما الخطوة التالية بالترتيب.</p>
+        </div>
+        <div class="card">
+          <label class="lbl" for="spoof-input">النطاق</label>
+          <input class="inp ltr" id="spoof-input" dir="ltr" placeholder="example.com" autocomplete="off" spellcheck="false">
+          <div class="row gap wrap mt">
+            <button class="btn primary lg" id="spoof-go" type="button">افحص قابلية الانتحال</button>
+            <button class="btn ghost lg" id="spoof-clear" type="button">مسح</button>
+          </div>
+          <p class="hint mt-s">الأداة تقييم سياسات، مش إرسال بريد فعلي، ومفيش أي محاولة انتحال. كل الاستعلامات DNS عامة من متصفحك.</p>
+        </div>
+        <div id="spoof-result" class="stack mt" aria-live="polite"></div>
+      </section>
+
+      <!-- =========================================================== FILES -->
+      <section class="view" id="view-files" data-view="files" hidden>
+        <div class="view-head">
+          <h1>تحليل الملفات</h1>
+          <p class="lead">PDF وOffice: هل فيه JavaScript أو ماكرو، روابط داخلية، توقيع رقمي، حجم، تاريخ الإنشاء. الملف يُقرأ داخل متصفحك ولا يُرفع لأي مكان.</p>
+        </div>
+        <div class="card">
+          <label class="lbl" for="file-input">اختر ملفًا (PDF, DOCX, XLSX, PPTX)</label>
+          <input class="inp" type="file" id="file-input" accept=".pdf,.docx,.xlsx,.pptx,.docm,.xlsm,.pptm,application/pdf">
+          <div class="row gap wrap mt">
+            <button class="btn primary lg" id="file-go" type="button">حلّل الملف</button>
+            <button class="btn ghost lg" id="file-clear" type="button">مسح</button>
+          </div>
+          <p class="hint mt-s">التحليل ساكن (static) بلا تنفيذ أي شيء داخل الملف. لا يغني عن فحص بمحرك مكافحات، لكنه يكشف العلامات الشائعة.</p>
+        </div>
+        <div id="file-result" class="stack mt" aria-live="polite"></div>
+      </section>
+
+      <!-- =========================================================== MEDIA -->
+      <section class="view" id="view-media" data-view="media" hidden>
+        <div class="view-head">
+          <h1>كشف التزييف العميق</h1>
+          <p class="lead">فحص تقريبي داخل المتصفح: البيانات الوصفية (EXIF)، علامات إعادة الضغط، اتساق الإضاءة والحواف والضجيج. الملف لا يُرفع لأي سيرفر.</p>
+        </div>
+        <div class="card">
+          <label class="lbl" for="media-file">اختر صورة أو فيديو</label>
+          <input class="inp" type="file" id="media-file" accept="image/*,video/*">
+          <div class="row gap wrap mt">
+            <button class="btn primary lg" id="media-go" type="button">افحص الملف</button>
+            <button class="btn ghost lg" id="media-clear" type="button">مسح</button>
+          </div>
+          <p class="hint mt-s">التحليل مساعد للانتباه وليس حكمًا نهائيًا. الأداة لا تستطيع إثبات أن محتوى مزيّف أو أصلي؛ تعرض إشارات تحتاج مراجعة بشرية.</p>
+        </div>
+        <div id="media-result" class="stack mt" aria-live="polite"></div>
+      </section>
+
+      <!-- ============================================================== QR -->
+      <section class="view" id="view-qr" data-view="qr" hidden>
+        <div class="view-head">
+          <h1>رمز QR</h1>
+          <p class="lead">افك رمز QR من صورة أو لقطة شاشة، وحلّل اللينك الذي بداخله تلقائيًا. كل شيء محلي.</p>
+        </div>
+        <div class="card">
+          <label class="lbl" for="qr-file">صورة الرمز</label>
+          <input class="inp" type="file" id="qr-file" accept="image/*">
+          <div class="row gap wrap mt">
+            <button class="btn primary lg" id="qr-go" type="button">افك الرمز</button>
+            <button class="btn ghost lg" id="qr-clear" type="button">مسح</button>
+          </div>
+          <p class="hint mt-s">افك الترميز محليًا بمكتبة jsQR مفتوحة المصدر (Apache-2.0). لا يُرفع شيء.</p>
+        </div>
+        <div id="qr-result" class="stack mt" aria-live="polite"></div>
+      </section>
+
+      <!-- ========================================================= HYGIENE -->
+      <section class="view" id="view-hygiene" data-view="hygiene" hidden>
+        <div class="view-head">
+          <h1>مؤشر النظافة الرقمية</h1>
+          <p class="lead">عشرة أسئلة، كل إجابة لها وزن. النتيجة من 100، وأول ثلاث أولويات إصلاح مرتبة بالتأثير على درجتك.</p>
+        </div>
+        <form id="hygiene-form" class="stack" autocomplete="off"></form>
+        <div class="row gap wrap mt">
+          <button class="btn primary lg" id="hygiene-go" type="button">احسب المؤشر</button>
+          <button class="btn ghost lg" id="hygiene-reset" type="button">إعادة تعيين</button>
+        </div>
+        <div id="hygiene-result" class="stack mt" aria-live="polite"></div>
+      </section>
+
+      <!-- ============================================================ PASS -->
+      <section class="view" id="view-pass" data-view="pass" hidden>
+        <div class="view-head">
+          <h1>كلمات المرور</h1>
+          <p class="lead">توليد عشوائي حقيقي (crypto.getRandomValues)، فحص قوة محلي، وفحص تسريب بخصوصية كاملة: أول 5 حروف من بصمة SHA-1 فقط تخرج من متصفحك.</p>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <h2>مولّد كلمات المرور</h2>
+            <label class="lbl" for="pw-len">الطول: <span id="pw-len-val" class="mono">20</span></label>
+            <input type="range" id="pw-len" min="8" max="48" value="20" class="range">
+            <div class="chk-grid mt">
+              <label class="chk"><input type="checkbox" id="pw-upper" checked> حروف كبيرة</label>
+              <label class="chk"><input type="checkbox" id="pw-lower" checked> حروف صغيرة</label>
+              <label class="chk"><input type="checkbox" id="pw-digit" checked> أرقام</label>
+              <label class="chk"><input type="checkbox" id="pw-sym" checked> رموز</label>
+              <label class="chk"><input type="checkbox" id="pw-amb"> استبعاد المتشابهة (O0Il1)</label>
+            </div>
+            <div class="pw-out mt">
+              <output class="mono pw-val ltr" id="pw-out" dir="ltr">—</output>
+              <button class="btn ghost sm" id="pw-copy" type="button">انسخ</button>
+            </div>
+            <div class="row gap wrap mt">
+              <button class="btn primary" id="pw-gen" type="button">ولّد كلمة مرور</button>
+            </div>
+            <p class="hint mt-s" id="pw-entropy"></p>
+          </div>
+
+          <div class="card">
+            <h2>فحص كلمة مرور</h2>
+            <label class="lbl" for="pw-check">اكتب كلمة المرور (لا تُرسل لأي مكان)</label>
+            <input class="inp ltr" id="pw-check" type="password" dir="ltr" autocomplete="off" placeholder="••••••••">
+            <div class="row gap wrap mt">
+              <button class="btn ghost" id="pw-show" type="button">أظهر</button>
+              <button class="btn ghost" id="pw-check-go" type="button">افحص القوة</button>
+              <button class="btn ghost" id="pw-pwned" type="button">افحص التسريب</button>
+            </div>
+            <div id="pw-check-result" class="mt" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================== REPORT -->
+      <section class="view" id="view-report" data-view="report" hidden>
+        <div class="view-head">
+          <h1>تقرير المتدرب</h1>
+          <p class="lead">ملخص الدرجتين مع التاريخ، ورقة نتائج قابلة للطباعة، ورمز نتيجة يُرسل للمدرب. آخر عشر نتائج محفوظة في متصفحك مع مقارنة.</p>
+        </div>
+
+        <div class="row gap wrap no-print">
+          <button class="btn primary" id="rep-print" type="button">اطبع / احفظ PDF</button>
+          <button class="btn ghost" id="rep-copy" type="button">انسخ الملخص</button>
+          <button class="btn ghost" id="rep-json" type="button">صدّر JSON</button>
+          <button class="btn ghost" id="rep-refresh" type="button">حدّث من آخر النتائج</button>
+        </div>
+
+        <div id="report-sheet" class="sheet mt"></div>
+
+        <div class="card mt no-print">
+          <h2>آخر النتائج</h2>
+          <p class="hint">آخر 10 نتائج محفوظة محليًا، والمقارنة مع النتيجة السابقة.</p>
+          <div id="report-history"></div>
+          <div class="row gap wrap mt">
+            <button class="btn ghost sm" id="data-export" type="button">تصدير كل البيانات (JSON)</button>
+            <label class="btn ghost sm file-btn" for="data-import">استيراد بيانات
+              <input type="file" id="data-import" accept="application/json,.json" hidden>
+            </label>
+            <button class="btn ghost sm danger" id="data-clear" type="button">حذف كل البيانات المحلية</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================== COACH -->
+      <section class="view" id="view-coach" data-view="coach" hidden>
+        <div class="view-head">
+          <h1>لوحة المدرب</h1>
+          <p class="lead">الصق رموز نتائج المتدربين (سطر لكل واحد) أو ملف CSV بالأعمدة: الاسم، درجة التصيّد، درجة النظافة، التاريخ. كل الحساب في متصفحك.</p>
+        </div>
+
+        <div class="card no-print">
+          <label class="lbl" for="coach-in">رموز النتائج أو CSV</label>
+          <textarea id="coach-in" class="ta mono" rows="6" placeholder="DAR3-...&#10;DAR3-...&#10;أو:&#10;الاسم,التصيّد,النظافة,التاريخ&#10;سارة,82,74,2026-12-18"></textarea>
+          <div class="row gap wrap mt">
+            <button class="btn primary lg" id="coach-go" type="button">استورد واحسب</button>
+            <label class="btn ghost lg file-btn" for="coach-file">ملف CSV
+              <input type="file" id="coach-file" accept=".csv,text/csv,text/plain" hidden>
+            </label>
+            <button class="btn ghost lg" id="coach-clear" type="button">مسح</button>
+          </div>
+          <p class="hint mt-s">الرموز تحتوي الدرجات فقط بلا أسماء، إلا لو أضفت الاسم في CSV.</p>
+        </div>
+
+        <div id="coach-result" class="stack mt"></div>
+
+        <div class="card mt no-print">
+          <h2>وضع الورشة</h2>
+          <p class="hint">كود جلسة واحد يوزّع على المتدربين. كل متدرب يلصقه في تقريره فيُربط رمز نتيجته بالجلسة، ثم يجمع المدرب الملفات هنا. التبادل بملفات JSON، بلا سيرفر.</p>
+          <div class="row gap wrap">
+            <input class="inp ltr" id="sess-code" dir="ltr" placeholder="DAR3-SESSION-XXXX" readonly>
+            <button class="btn ghost" id="sess-new" type="button">جلسة جديدة</button>
+            <button class="btn ghost" id="sess-copy" type="button">انسخ الكود</button>
+          </div>
+          <p class="hint mt-s">المتدرب: افتح «تقرير المتدرب» وضع الكود في خانة الجلسة ثم «انسخ رمز النتيجة» وأرسله للمدرب. المدرب: ألصق ملفات JSON أو الرموز في الخانة أعلاه.</p>
+        </div>
+      </section>
+
+      <!-- =========================================================== WATCH -->
+      <section class="view" id="view-watch" data-view="watch" hidden>
+        <div class="view-head">
+          <h1>المراقبة</h1>
+          <p class="lead">أضف نطاقًا، فتُخزَّن بصمته محليًا (A، MX، NS، شهادة، robots). في كل فتح تُقارن البصمة ويُعرض ما تغيّر.</p>
+        </div>
+        <div class="card">
+          <label class="lbl" for="watch-input">نطاق للمراقبة</label>
+          <div class="row gap wrap">
+            <input class="inp ltr" id="watch-input" dir="ltr" placeholder="example.com" autocomplete="off">
+            <button class="btn primary" id="watch-add" type="button">أضف وراقب</button>
+            <button class="btn ghost" id="watch-run" type="button">افحص التغييرات</button>
+          </div>
+          <p class="hint mt-s">البصمة تُخزَّن في متصفحك فقط. المقارنة تحتاج إنترنت لأنها تعيد جلب السجلات.</p>
+        </div>
+        <div id="watch-list" class="stack mt"></div>
+      </section>
+
+      <!-- ========================================================== VERIFY -->
+      <section class="view" id="view-verify" data-view="verify" hidden>
+        <div class="view-head">
+          <h1>أدوات التحقق</h1>
+          <p class="lead">تحليل ترويسات الإيميل، البصمة الرقمية الذاتية، فحص التسريب، ومكتبة استعلامات جاهزة. كل شيء دفاعي: تتحقق من أصولك وبياناتك أنت.</p>
+        </div>
+
+        <div class="card">
+          <h2>تحليل ترويسات إيميل</h2>
+          <p class="hint">الصق الترويسات الكاملة (خيار «إظهار الأصل» في بريدك). نستخرج المسار، ونتائج SPF وDKIM وDMARC، والـIP المرسل، والتأخيرات.</p>
+          <textarea id="hdr-in" class="ta mono" rows="7" placeholder="Received: from ...&#10;Authentication-Results: ... spf=pass dkim=pass dmarc=pass&#10;From: ...&#10;Return-Path: ..."></textarea>
+          <div class="row gap wrap mt">
+            <button class="btn primary" id="hdr-go" type="button">حلّل الترويسات</button>
+            <button class="btn ghost" id="hdr-clear" type="button">مسح</button>
+          </div>
+          <div id="hdr-result" class="mt" aria-live="polite"></div>
+        </div>
+
+        <div class="grid2 mt">
+          <div class="card">
+            <h2>البصمة الرقمية الذاتية</h2>
+            <p class="hint">اكتب بريدك أو اسم المستخدم الخاص بك، وستحصل على روابط بحث جاهزة لمراجعة ما هو منشور عنك. الأداة لا تجمع شيئًا.</p>
+            <label class="lbl" for="fp-in">بريدك أو اسم المستخدم</label>
+            <input class="inp ltr" id="fp-in" dir="ltr" placeholder="you@example.com" autocomplete="off">
+            <div class="row gap wrap mt"><button class="btn primary" id="fp-go" type="button">ولّد الروابط</button></div>
+            <div id="fp-result" class="mt"></div>
+          </div>
+
+          <div class="card">
+            <h2>فحص تسريب البريد</h2>
+            <p class="hint">Have I Been Pwned يفحص إن كان بريدك ظهر في تسريبات معروفة. الفحص عبر موقعهم مباشرة.</p>
+            <label class="lbl" for="hibp-in">البريد</label>
+            <input class="inp ltr" id="hibp-in" dir="ltr" placeholder="you@example.com" autocomplete="off">
+            <div class="row gap wrap mt">
+              <button class="btn primary" id="hibp-go" type="button">افتح الفحص</button>
+              <button class="btn ghost" id="hibp-api" type="button">فحص بمفتاح API (اختياري)</button>
+            </div>
+            <div id="hibp-result" class="mt"></div>
+          </div>
+        </div>
+
+        <div class="card mt">
+          <h2>مكتبة الاستعلامات (Dorks)</h2>
+          <p class="hint">استعلامات للتحقق من أصولك: ملفات مكشوفة، لوحات دخول، سجلات. تُفتح في تاب جديد.</p>
+          <label class="lbl" for="dork-domain">الدومين</label>
+          <input class="inp ltr" id="dork-domain" dir="ltr" placeholder="example.com" autocomplete="off">
+          <div id="dork-list" class="mt"></div>
+        </div>
+
+
+        <div class="card mt">
+          <h2>مولّد أوامر بحث عربي</h2>
+          <p class="hint">اكتب طلبك بالعربي، والأداة تبني أوامر بحث جاهزة مع شرح كل جزء. مثال: «PDF حكومي مصري فيه اللاجئين».</p>
+          <div class="row gap wrap">
+            <input class="inp" id="aq-in" placeholder="PDF حكومي مصري فيه اللاجئين" style="flex:1;min-width:220px">
+            <button class="btn primary" id="aq-go" type="button">ولّد الأوامر</button>
+          </div>
+          <div id="aq-result" class="mt"></div>
+        </div>
+
+        <div class="card mt">
+          <h2>بصمة اسم مستخدم عربي</h2>
+          <p class="hint">توليد تنويعات الاسم بالعربي والإنجليزي والأرقام، ثم روابط فحص على 20 منصة. لا تجمع الأداة نتائج، تفتح الروابط فقط.</p>
+          <div class="row gap wrap">
+            <input class="inp" id="un-in" placeholder="محمد أحمد" style="flex:1;min-width:200px">
+            <button class="btn primary" id="un-go" type="button">ولّد التنويعات</button>
+          </div>
+          <div id="un-result" class="mt"></div>
+        </div>
+
+        <div class="card mt">
+          <h2>كاشف كتل التنسيق النصي</h2>
+          <p class="hint">الصق 5 إلى 20 نصًا أو بوستًا، سطر فارغ بين كل واحد. الأداة تحسب التشابه (Jaccard على الكلمات والهاشتاجات) وتظهر المجموعات المتشابهة.</p>
+          <textarea id="sim-in" class="ta" rows="7" placeholder="النص الأول...&#10;&#10;النص الثاني..."></textarea>
+          <div class="row gap wrap mt">
+            <button class="btn primary" id="sim-go" type="button">احسب التشابه</button>
+            <button class="btn ghost" id="sim-clear" type="button">مسح</button>
+          </div>
+          <div id="sim-result" class="mt"></div>
+        </div>
+
+        <div class="card mt">
+          <h2>حدود الأداة</h2>
+          <ul class="list">
+            <li>الفحص دفاعي: يتحقق من أصولك وبياناتك، ولا يتتبع أشخاصًا ولا يجمع بيانات عن أفراد من منصات أخرى.</li>
+            <li>لا تفحص بريد أو دومين شخص آخر بدون إذنه.</li>
+            <li>النتائج احتمالية ومبنية على مصادر عامة قد تتأخر أو تخطئ.</li>
+            <li>كل استدعاء شبكي يذهب من متصفحك إلى المصدر مباشرة، والمصدر يرى ما ترسله له.</li>
+            <li>المواقع التي تمنع القراءة من المتصفح (CORS) تظهر «غير متاح من المتصفح» مع لينك بديل، وهذا ليس خطأ في الأداة.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================================================ IOCS -->
+      <section class="view" id="view-iocs" data-view="iocs" hidden>
+        <div class="view-head">
+          <h1>مؤشرات الاختراق</h1>
+          <p class="lead">الصق قائمة مؤشرات (IPs، دومينات، روابط، بصمات hash). تُصنَّف إلى خطير أو مشبوه أو نظيف، وتُصدَّر بصيغة JSON قريبة من STIX.</p>
+        </div>
+        <div class="card">
+          <label class="lbl" for="ioc-input">المؤشرات</label>
+          <textarea id="ioc-input" class="ta mono" rows="7" placeholder="185.220.101.1&#10;example.com&#10;d41d8cd98f00b204e9800998ecf8427e"></textarea>
+          <div class="row gap wrap mt">
+            <button class="btn primary lg" id="ioc-go" type="button">صنّف المؤشرات</button>
+            <button class="btn ghost lg" id="ioc-clear" type="button">مسح</button>
+          </div>
+          <p class="hint mt-s">التصنيف مبني على إشارات متاحة للعموم: بنية المؤشر، عمر النطاق، سجلات البريد، وسمعة الـIP. المؤشرات لا تُرسل لأي جهة تحليل تهديد بلا مفتاح.</p>
+        </div>
+        <div id="ioc-result" class="stack mt" aria-live="polite"></div>
+      </section>
+
+      <!-- =========================================================== AWARE -->
+      <section class="view" id="view-aware" data-view="aware" hidden>
+        <div class="view-head">
+          <h1>رسائل التوعية</h1>
+          <p class="lead">اختر الجمهور ونوع التهديد، واحصل على رسالة قصيرة جاهزة للنشر بالعربية ونسخة إنجليزية.</p>
+        </div>
+        <div class="card">
+          <div class="grid2">
+            <div>
+              <label class="lbl" for="aware-aud">الجمهور</label>
+              <select class="inp" id="aware-aud">
+                <option value="kids">أطفال (9–13)</option>
+                <option value="teens">شباب (14–19)</option>
+                <option value="staff" selected>موظفون</option>
+                <option value="elders">كبار سن</option>
+              </select>
+            </div>
+            <div>
+              <label class="lbl" for="aware-threat">نوع التهديد</label>
+              <select class="inp" id="aware-threat">
+                <option value="phish">تصيّد إلكتروني</option>
+                <option value="pass">كلمات المرور والحسابات</option>
+                <option value="social">هندسة اجتماعية</option>
+                <option value="money">احتيال مالي</option>
+                <option value="privacy">الخصوصية والصور</option>
+              </select>
+            </div>
+          </div>
+          <div class="row gap wrap mt">
+            <button class="btn primary lg" id="aware-go" type="button">ولّد الرسالة</button>
+            <button class="btn ghost lg" id="aware-rand" type="button">اختيار عشوائي</button>
+          </div>
+        </div>
+        <div id="aware-result" class="stack" aria-live="polite"></div>
+      </section>
+
+
+      <!-- ============================================================ CASE -->
+      <section class="view" id="view-case" data-view="case" hidden>
+        <div class="view-head">
+          <h1>ملف القضية</h1>
+          <p class="lead">سجل محلي لكل فحص: الهدف، النوع، الوقت، درجة الخطورة، وبصمة SHA-256 لمحتوى النتيجة. يُستخدم كدليل عمل قابل للطباعة والتصدير.</p>
+        </div>
+
+        <div class="card no-print">
+          <div class="row gap wrap">
+            <button class="btn primary" id="case-print" type="button">اطبع ملف القضية</button>
+            <button class="btn ghost" id="case-export" type="button">صدّر JSON</button>
+            <button class="btn ghost" id="case-copy" type="button">انسخ الملخص</button>
+            <button class="btn ghost danger" id="case-clear" type="button">حذف السجل</button>
+          </div>
+          <p class="hint mt-s">كل فحص يُسجَّل تلقائيًا مع موافقة الاستخدام. البصمة تُحسب محليًا من نتيجة الفحص، فأي تعديل لاحق على الملف يكسر تطابق البصمة.</p>
+        </div>
+
+        <div id="case-body" class="mt"></div>
+      </section>
+
+      <!-- =========================================================== ABOUT -->
+      <section class="view" id="view-about" data-view="about" hidden>
+        <div class="view-head">
+          <h1>كيف تعمل الأداة</h1>
+          <p class="lead">بصراحة كاملة: ما يحدث، وأين تذهب البيانات، وما لا تستطيع الأداة فعله.</p>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <h2>ما هذه الأداة</h2>
+            <p>درع صفحة واحدة تعمل بالكامل في متصفحك، بلا حساب وبلا سيرفر خلفها. ملفاتها تُقدَّم من GitHub Pages كملفات ثابتة، وكل الحساب والتحليل يجري على جهازك.</p>
+            <p>لا يوجد نموذج لغوي داخل محرك التحليل. فاحص التصيّد يعمل بقواعد مكتوبة ومعلنة يمكنك قراءتها أسفل نتيجته. التحليل اللغوي بمفتاح OpenAI خيار منفصل تمامًا، ولا يعمل إلا لو أضفت مفتاحك بنفسك.</p>
+          </div>
+
+          <div class="card">
+            <h2>أين تذهب بياناتك</h2>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th>ما تدخله</th><th>إلى أين يذهب</th><th>لماذا</th></tr></thead>
+                <tbody>
+                  <tr><td>نص الرسالة أو اللينك في فاحص التصيّد</td><td>لا يخرج من متصفحك</td><td>التحليل بالقواعد محليًا</td></tr>
+                  <tr><td>كلمة المرور في المولّد أو فاحص القوة</td><td>لا تخرج من متصفحك</td><td>حساب محلي فقط</td></tr>
+                  <tr><td>كلمة المرور في فحص التسريب</td><td>أول 5 حروف من SHA-1 إلى Pwned Passwords</td><td>مقارنة بخصوصية كاملة (k-anonymity)</td></tr>
+                  <tr><td>الصورة أو الفيديو أو رمز QR</td><td>لا يخرج من متصفحك</td><td>قراءة ورسم على canvas محليًا</td></tr>
+                  <tr><td>ملفات PDF وOffice</td><td>لا تخرج من متصفحك</td><td>تحليل ساكن للبايتات محليًا</td></tr>
+                  <tr><td>الدومين في الفحص الشامل</td><td>RDAP، Cloudflare DNS، crt.sh، Wayback</td><td>تسجيل النطاق والسجلات والشهادات والأرشيف</td></tr>
+                  <tr><td>البريد في الفحص الشامل</td><td>Cloudflare DNS (نطاقه)، وHIBP لو اخترت</td><td>سجلات البريد وفحص التسريب</td></tr>
+                  <tr><td>الـIP</td><td>ipwho.is، RDAP</td><td>البلد والمزود وASN</td></tr>
+                  <tr><td>نص الرسالة مع مفتاح OpenAI</td><td>OpenAI</td><td>تحليل لغوي اختياري فقط</td></tr>
+                  <tr><td>المفتاح نفسه</td><td>متصفحك (localStorage)</td><td>لا يمر على أي سيرفر لنا</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="hint mt">المصادر الخارجية ترى ما ترسله لها فقط: اسم النطاق أو البريد أو الـIP. لا توجد تحليلات ولا تتبع ولا إعلانات في الصفحة.</p>
+          </div>
+
+          <div class="card">
+            <h2>المصادر المستخدمة</h2>
+            <ul class="list">
+              <li>RDAP عبر rdap.org للدومينات وRDAP للأرقام.</li>
+              <li>Cloudflare DNS-over-HTTPS للسجلات وDNSSEC وreverse DNS.</li>
+              <li>crt.sh لسجل الشهادات واستخراج النطاقات الفرعية.</li>
+              <li>Wayback Machine لحالة الأرشيف.</li>
+              <li>ipwho.is لبيانات الـIP وASN.</li>
+              <li>Pwned Passwords لفحص كلمة المرور بخصوصية كاملة، وHave I Been Pwned للبريد (لينك أو مفتاح).</li>
+              <li>لينكات جاهزة إلى VirusTotal وurlscan وAbuseIPDB وSSL Labs وRIPEstat وShodan وViewDNS وGitHub Search وNVD.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h2>ما لا تستطيع الأداة فعله</h2>
+            <ul class="list">
+              <li>لا تحكم نهائيًا على صورة أو فيديو بأنه مزيّف. تعرض إشارات احتمالية فقط.</li>
+              <li>لا تفتح الروابط نيابة عنك ولا تشغّل أي ملف.</li>
+              <li>لا تعرف سمعة نطاق من قوائم تهديد مدفوعة بلا مفتاح؛ تعرض ما هو متاح فقط.</li>
+              <li>لا تحل محل بريد الشركة أو نظام إدارة الهوية أو فريق الأمن.</li>
+              <li>بعض المصادر تمنع القراءة من المتصفح (CORS)؛ تظهر هذه الحالة بوضوح مع لينك بديل.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h2>الخصوصية والتخزين</h2>
+            <p>يُخزَّن في متصفحك فقط: آخر النتائج، إجاباتك في مؤشر النظافة، قائمة المراقبة، إعداد الوضع الليلي، ومفتاح OpenAI لو أضفته. زر «حذف كل البيانات المحلية» في تقرير المتدرب يمحو كل ذلك.</p>
+            <p>بعد أول فتح تعمل الصفحة بلا إنترنت بفضل service worker. الفحص الشامل يحتاج إنترنت لأنه يستعلم مصادر خارجية.</p>
+          </div>
+
+          <div class="card">
+            <h2>الترخيص</h2>
+            <p>الكود مفتوح تحت رخصة MIT. الخط IBM Plex Sans Arabic بترخيص SIL Open Font License 1.1، ومكتبة jsQR بترخيص Apache-2.0، وكلاهما مُستضاف مع الموقع.</p>
+            <p class="tiny">درع · Dar3 — نسخة 1.0</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="foot">
+      <p>أداة تعليمية للفحص الدفاعي — التكنولوجيون المصريون · 2026</p>
+      <p class="tiny">درع — بلا سيرفر، بلا حساب، بلا تتبع. <a href="#about">كيف تعمل الأداة</a></p>
+    </footer>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="core.js" defer></script>
+</body>
+</html>
